@@ -22,7 +22,7 @@ BUILDINGS = {
     'a': dict(name='Đề Thám|De Tham', rooms=range(1, 7),
               address='114/1 Đề Thám, Phường Cầu Ông Lãnh (Quận 1), HCMC',
               map='https://maps.app.goo.gl/VmZxtwYWs1AVd5Tj7',
-              fact='Không có thang máy|No elevator',
+              fact='Không có thang máy, nhưng có nhân viên hỗ trợ xách hành lý|No elevator, but our staff help carry your luggage',
               perk='Đặt trực tiếp: tặng voucher massage miễn phí|Book direct: free massage voucher',
               minutes=(5, 10, 30),
               photos=[(1, '18'), (1, '19'), (1, '06'), (1, '20'), (5, '24')]),
