@@ -25,14 +25,14 @@ BUILDINGS = {
               fact='Không có thang máy, nhưng nhân viên có thể xách hành lý giúp bạn (8:00–17:00, vui lòng báo trước 1 ngày)|No elevator, but our staff can carry your luggage (8am–5pm, please tell us 1 day ahead)',
               perk='Đặt trực tiếp: tặng voucher massage miễn phí|Book direct: free massage voucher',
               minutes=(5, 10, 30),
-              photos=[(1, '18'), (1, '19'), (1, '06'), (1, '20'), (5, '24')]),
+              photos=[('DT', '01'), ('DT', '02'), (1, '18'), (1, '19'), (1, '06'), (1, '20'), (5, '24')]),
     'b': dict(name='Trường Sa|Truong Sa', rooms=(7, 8),
               address='812/11 Trường Sa, Phường Nhiêu Lộc (Quận 3), HCMC',
               map='https://maps.app.goo.gl/mzVybqYzi8W5Mibo8',
               fact='Có thang máy|Elevator',
               perk=None,
               minutes=(12, 15, 18),
-              photos=[(7, '04'), (8, '36'), (7, '24'), (7, '17'), (8, '27'), (7, '23'), (7, '20')]),
+              photos=[('TS', '01'), (7, '04'), (8, '36'), (7, '24'), (7, '17'), (8, '27'), (7, '23'), (7, '20')]),
 }
 RULES = ['Check-in 14:00|Check-in 14:00', 'Check-out 11:00|Check-out 11:00',
          'Gửi hành lý miễn phí|Free luggage drop', 'Máy giặt sấy miễn phí|Free washer-dryer',
@@ -55,7 +55,8 @@ SOCIAL = {'tiktok': 'https://www.tiktok.com/@leon_homee',
 # room: (floor, m2, sqft)
 SPACE = {1: (1, 15, 162), 2: (1, 38, 410), 3: (2, 15, 162), 4: (2, 38, 410),
          5: (3, 12, 130), 6: (3, 30, 323), 7: (5, 18, 194), 8: (5, 25, 269)}
-CROP = {(7, '04'): (0, 58, 1200, 800)}  # cuts off a rental banner that shows a phone number
+CROP = {('TS', '01'): (0, 0, 1717, 1685),  # cuts the rental banner with a phone number
+        (7, '04'): (0, 58, 1200, 800)}  # cuts off a rental banner that shows a phone number
 FONTS = ('lora-latin-400-normal.woff2', 'lora-vietnamese-400-normal.woff2')
 
 # ---------- IMAGES ----------
@@ -65,7 +66,7 @@ PHOTOS = os.path.join('..', 'bnb photo')  # originals stay outside the repo
 made = set()
 
 def load(room, num):
-    im = ImageOps.exif_transpose(Image.open(f'{PHOTOS}/Leon-{room}/{num}.jpeg')).convert('RGB')
+    im = ImageOps.exif_transpose(Image.open(f'{PHOTOS}/{"Building" if isinstance(room, str) else "Leon"}-{room}/{num}.jpeg')).convert('RGB')
     return im.crop(CROP[(room, num)]) if (room, num) in CROP else im
 
 def save(im, name, quality):
