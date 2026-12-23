@@ -20,16 +20,16 @@ ROOMS = {
 }
 BUILDINGS = {
     'a': dict(name='Đề Thám|De Tham', rooms=range(1, 7),
-              address='114/1 Đề Thám, Phường Cầu Ông Lãnh (Quận 1)',
-              map='114%2F1+Đề+Thám,+Cầu+Ông+Lãnh,+Hồ+Chí+Minh',
+              address='114/1 Đề Thám, Phường Cầu Ông Lãnh (Quận 1), HCMC',
+              map='https://maps.app.goo.gl/VmZxtwYWs1AVd5Tj7',
               fact='Không có thang máy|No elevator',
               perk='Đặt trực tiếp: tặng voucher massage miễn phí|Book direct: free massage voucher',
               minutes=(5, 10, 30),
               photos=[(1, '18'), (1, '19'), (1, '06'), (1, '20'), (5, '24')]),
     'b': dict(name='Trường Sa|Truong Sa', rooms=(7, 8),
-              address='812/11 Trường Sa, Phường Nhiêu Lộc (Quận 3)',
-              map='812%2F11+Trường+Sa,+Nhiêu+Lộc,+Hồ+Chí+Minh',
-              fact='Toà nhà mới · có thang máy|New building · elevator',
+              address='812/11 Trường Sa, Phường Nhiêu Lộc (Quận 3), HCMC',
+              map='https://maps.app.goo.gl/mzVybqYzi8W5Mibo8',
+              fact='Có thang máy|Elevator',
               perk=None,
               minutes=(12, 15, 18),
               photos=[(7, '04'), (8, '36'), (7, '24'), (7, '17'), (8, '27'), (7, '23'), (7, '20')]),
@@ -52,6 +52,9 @@ PHONE = '+84 38 683 2573'
 SOCIAL = {'tiktok': 'https://www.tiktok.com/@leon_homee',
           'instagram': 'https://www.instagram.com/leon_homee/',
           'facebook': 'https://www.facebook.com/Leon.Homee'}
+# room: (floor, m2, sqft)
+SPACE = {1: (1, 15, 162), 2: (1, 38, 410), 3: (2, 15, 162), 4: (2, 38, 410),
+         5: (3, 12, 130), 6: (3, 30, 323), 7: (5, 18, 194), 8: (5, 25, 269)}
 CROP = {(7, '04'): (0, 58, 1200, 800)}  # cuts off a rental banner that shows a phone number
 FONTS = ('lora-latin-400-normal.woff2', 'lora-vietnamese-400-normal.woff2')
 
@@ -110,7 +113,8 @@ def info(title, items):
 def card(n, count):
     price, tag, _ = ROOMS[n]
     money = f'{price:,}'.replace(',', '.') + 'đ'
-    note = f'<p>{t(tag)}</p>' if tag else ''
+    floor, m2, sqft = SPACE[n]
+    note = f'<p>{t(f"Lầu {floor}|Floor {floor}")} · {m2} m² ({sqft} ft²)</p>' + (f'<p>{t(tag)}</p>' if tag else '')
     return (f'<a class="card" href="#r{n}" data-g="r{n}">'
             f'<div class="ph"><img src="img/cover-{n}.webp" width="720" height="480" alt="Leon {n}" loading="lazy" decoding="async">'
             f'<span>{count} {t("ảnh|photos")}</span></div>'
@@ -123,10 +127,10 @@ def building(key, b, galleries):
     cards = ''.join(card(n, len(galleries[f'r{n}']['p'])) for n in b['rooms'])
     return f'''<section>
 <div class="name"><span class="badge" aria-hidden="true">{key.upper()}</span><h2>{t(f"Toà nhà {vi}|{en} building")}</h2></div>
-<p>{b["address"]}</p><p class="mut">{t(b["fact"])}</p>{perk}
+<ul class="facts"><li>{b["address"]}</li><li class="mut">{t(b["fact"])}</li></ul>{perk}
 <div class="near">{near}</div>
 <p class="acts"><a class="btn" href="#b{key}" data-g="b{key}">{t("Ảnh toà nhà|Building photos")} ({len(b["photos"])})</a>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query={b["map"]}" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> {t("Bản đồ|Map")}</a></p>
+<a class="btn" href="{b["map"]}" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> {t("Bản đồ|Map")}</a></p>
 <div class="grid">{cards}</div>
 </section>'''
 
