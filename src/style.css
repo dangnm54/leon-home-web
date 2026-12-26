@@ -33,9 +33,10 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8p
 .mac{position:relative;display:inline-block}
 .mac::after{content:"";position:absolute;left:10%;right:14%;top:.14em;height:.065em;background:currentColor}
 .btns{display:flex;align-items:center;gap:12px}
-.btns>*{width:80px;height:32px;padding:0;white-space:nowrap;-webkit-appearance:none;appearance:none}
+.btns>*{min-width:80px;height:32px;padding:0 10px;white-space:nowrap;-webkit-appearance:none;appearance:none}
 .book{border-color:var(--ac);color:var(--ac)}
-.btns #lang{width:auto;padding:0 2px;border:0;background:none;color:var(--mut)}
+.btns #lang{min-width:0;padding:0 2px;border:0;background:none;color:var(--mut)}
+@media(max-width:340px){.bar{padding:6px 10px}.btns{gap:8px}.btns>*{padding:0 8px;min-width:0}}
 [data-l=vi] #lang .lv,[data-l=en] #lang .le{color:var(--fg);font-weight:500}
 .two{display:grid;gap:12px;margin-top:4px}
 @media(min-width:780px){.two{grid-template-columns:1fr 1fr;align-items:start}}

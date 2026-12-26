@@ -10,11 +10,11 @@ from PIL import Image, ImageFilter, ImageOps
 # room: (price per night, tag, photos; the first photo is the cover)
 ROOMS = {
     1: (800_000,   '', '10 02 03 08 09 11 12 04 05 07 13 14 15 16 21'),
-    2: (1_200_000, 'Ban công · bồn tắm ngoài trời|Balcony · outdoor bathtub', '08 03 02 04 05 06 07 09 10 11 12 13 14 15 17 18 19 20 21 22 27'),
+    2: (1_200_000, 'Ban công · bồn tắm ngoài trời|Balcony · outdoor bathtub', '04 08 03 02 05 06 07 09 10 11 12 13 14 15 17 18 19 20 21 22 27'),
     3: (800_000,   '', '08 02 03 12 04 05 07 09 10 11 13 14 19'),
-    4: (1_200_000, 'Ban công riêng|Private balcony', '11 01 02 03 04 05 06 08 09 10 12 13 14 15 16 17 18 19 20 21 22 23 28'),
+    4: (1_200_000, 'Ban công riêng|Private balcony', '01 11 02 03 04 05 06 08 09 10 12 13 14 15 16 17 18 19 20 21 22 23 28'),
     5: (700_000,   'Gác lửng|Loft bed', '11 02 03 04 05 07 08 09 10 12 13 14 15 16 17 18 19 20 25'),
-    6: (1_200_000, 'Ban công · bồn tắm ngoài trời|Balcony · outdoor bathtub', '01 03 04 02 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 22 23 24 25 26 31'),
+    6: (1_200_000, 'Ban công · bồn tắm ngoài trời|Balcony · outdoor bathtub', '08 01 03 04 02 05 06 07 09 10 11 12 13 14 15 16 17 18 19 20 22 23 24 25 26 31'),
     7: (700_000,   'Gác lửng|Loft bed', '01 02 03 08 09 10 11 21 22 06 05 12 13 14'),
     8: (1_000_000, 'Ban công · gác lửng|Balcony · loft bed', '01 02 03 04 06 07 08 09 10 11 12 13 14 16 17 18 19 20 21 22 23 24 05 26 31 30'),
 }
@@ -112,7 +112,8 @@ def info(title, items):
 
 def card(n, count):
     price, tag, _ = ROOMS[n]
-    money = f'{price:,}'.replace(',', '.') + 'đ'
+    money = f'{price:,}'.replace(',', '.')
+    money = t(f'{money} đ|{money} VND')
     floor, m2, sqft = SPACE[n]
     note = f'<p>{t(f"Lầu {floor}|Floor {floor}")} · {m2} m² ({sqft} ft²)</p>' + (f'<p>{t(tag)}</p>' if tag else '')
     return (f'<a class="card" href="#r{n}" data-g="r{n}">'
@@ -154,7 +155,7 @@ def footer():
     chat = ''.join(f'<a class="btn ico" href="{url}" rel="noopener" aria-label="{name.title()}">{svg(name)}</a>' for name, url in ways)
     links = ''.join(icon_link(name, url) for name, url in SOCIAL.items())
     return f'''<footer id="book">
-<h2>Text us to book</h2>
+<h2>{t("Nhắn tin để đặt phòng|Text us to book")}</h2>
 <div class="contact"><p class="num">{PHONE}</p><div class="ways">{chat}</div></div>
 <p class="social">{links}</p>
 </footer>'''
@@ -192,7 +193,7 @@ page = f'''<!DOCTYPE html>
 </head>
 <body>
 <a class="skip" href="#rooms">{t("Đến danh sách phòng|Skip to rooms")}</a>
-<header class="top"><div class="bar"><h1 translate="no" aria-label="LEON Home">L<span class="mac">E</span>ON Home</h1><div class="btns"><button id="lang" aria-label="Tiếng Việt / English"><span class="lv">VN</span> | <span class="le">EN</span></button><a class="btn book" href="#book">Book now</a></div></div></header>
+<header class="top"><div class="bar"><h1 translate="no" aria-label="LEON Home">L<span class="mac">E</span>ON Home</h1><div class="btns"><button id="lang" aria-label="Tiếng Việt / English"><span class="lv">VN</span> | <span class="le">EN</span></button><a class="btn book" href="#book">{t("Đặt phòng ngay|Book now")}</a></div></div></header>
 <main>
 <div class="two">{info("Nội quy chung|House rules", RULES)}{info("Mọi phòng đều có|Every room has", AMENITIES)}{info("Giảm giá theo số ngày ở|Long-stay discounts", DISCOUNTS)}</div>
 <div id="rooms">
